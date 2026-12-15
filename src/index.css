@@ -1,0 +1,36 @@
+﻿body { margin:0; background:#100b18; color:#dcc38a }
+main { position:relative; height:100svh; overflow:hidden; background:radial-gradient(ellipse at 50% 39%,#392035 0%,#201324 37%,#100b18 78%) }
+canvas { display:block; width:100%; height:100% }
+.moon,h1 { position:absolute; width:100%; text-align:center; margin:0; pointer-events:none }
+.moon { top:5%; font:clamp(17px,3.2svh,30px) Georgia,serif; word-spacing:.55em }
+h1 { bottom:8%; color:#fff0e5; font:italic clamp(26px,min(8vw,6svh),68px) Georgia,serif; letter-spacing:.035em; text-shadow:0 0 24px #ffabb84d }
+h1::before,h1::after { content:''; display:inline-block; vertical-align:middle; margin:0 4vw; width:10vw; height:1px; background:linear-gradient(90deg,transparent,#dcc38a99) }
+h1::after { transform:rotate(180deg) }
+button { position:absolute; bottom:3%; right:3%; width:44px; height:44px; display:grid; place-items:center; border:1px solid #dcc38a55; border-radius:50%; background:transparent; color:inherit; cursor:pointer }
+button:hover,button:focus-visible { background:#dcc38a20 }
+@media(max-width:600px),(max-height:500px){ h1::before,h1::after { display:none } button { bottom:1.5% } }
+
+canvas { touch-action:pinch-zoom }
+h1 span {
+  display:inline-block;
+  padding:0 .12em;
+  background:linear-gradient(110deg,#fff0e5 40%,#eabe77 47%,#fffce9 50%,#eabe77 53%,#fff0e5 60%) 100% 0 / 320% 100%;
+  background-clip:text;
+  color:transparent;
+  animation:shimmer 8s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0%,55% { background-position:100% 0 }
+  92%,100% { background-position:0 0 }
+}
+main[data-paused="true"] h1 span { animation-play-state:paused }
+.intro { height:100%; display:grid; justify-items:center; align-content:center; gap:2rem }
+.intro div { font:32px Georgia,serif; word-spacing:.65em; text-shadow:0 0 22px #f8c379 }
+.intro h1 { position:static }
+.intro button { position:static; border-radius:30px; width:150px; height:50px; font:20px Georgia,serif; letter-spacing:.1em; border-color:#dcc38a99 }
+.music { left:3%; right:auto; z-index:1 }
+small { position:absolute; bottom:1%; width:100%; text-align:center; pointer-events:none }
+@media (prefers-reduced-motion:no-preference) {
+  canvas { animation:reveal 1.6s ease-out }
+  @keyframes reveal { from { opacity:0 } to { opacity:1 } }
+}
